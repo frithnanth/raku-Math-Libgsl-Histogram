@@ -1,21 +1,14 @@
 use v6;
 
-unit module Math::Libgsl::Raw::Histogram:ver<0.1.1>:auth<zef:FRITH>;
+unit module Math::Libgsl::Raw::Histogram:ver<0.1.2>:auth<zef:FRITH>;
 
 use NativeCall;
+use Math::Libgsl::Constants;
 
 constant GSLHELPER  = %?RESOURCES<libraries/gslhelper>;
 
 sub LIB {
-  run('/sbin/ldconfig', '-p', :chomp, :out)
-    .out
-    .slurp(:close)
-    .split("\n")
-    .grep(/^ \s+ libgsl\.so\. \d+ /)
-    .sort
-    .head
-    .comb(/\S+/)
-    .head;
+  $DYLIB-LOC
 }
 
 class gsl_histogram is repr('CStruct') is export {
