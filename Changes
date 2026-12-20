@@ -2,6 +2,9 @@ Revision history for Math-Libgsl-Histogram
 
 {{$NEXT}}
 
+0.1.2  2026-12-20T18:27:34Z
+    - Add support for MacOS
+
 0.1.1  2024-02-05T11:58:54Z
     - Drop the obsolete .absolute call :-)
 
